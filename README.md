@@ -1,4 +1,4 @@
-# InsightFlow — AI-Powered Business Analytics Dashboard
+# InsightFlow —  Business Analytics Dashboard
 
 InsightFlow is a full-stack business analytics dashboard designed to help businesses manage customers, products, sales, and performance analytics from one place.
 
