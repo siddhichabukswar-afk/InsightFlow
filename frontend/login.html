@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsightFlow | Account Access</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #090b18;
+            color: white;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 430px;
+            background: #14172a;
+            border: 1px solid #292d48;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 0 35px rgba(150, 70, 255, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #d946ef, #8b5cf6, #22d3ee);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #343852;
+            border-radius: 8px;
+            background: #1c2036;
+            color: #aeb4cc;
+            cursor: pointer;
+        }
+
+        .tabs button.active {
+            background: #793cf5;
+            color: white;
+            border-color: #793cf5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #cbd0e1;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #343852;
+            background: #0d1020;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #9b5cff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #9333ea, #6366f1);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: #777f9b;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="logo">InsightFlow</div>
+
+        <p class="subtitle">
+            Your intelligent business analytics platform
+        </p>
+
+        <div class="tabs">
+            <button type="button" id="loginTab" class="active">
+                Login
+            </button>
+
+            <button type="button" id="registerTab">
+                Register
+            </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Login to InsightFlow
+            </button>
+
+        </form>
+
+        <!-- REGISTRATION FORM -->
+        <form id="registerForm" class="hidden">
+
+            <div class="form-group">
+                <label for="registerName">Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <div class="footer">
+            © 2026 InsightFlow. All rights reserved.
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:5000/api/auth";
+
+        const loginTab = document.getElementById("loginTab");
+        const registerTab = document.getElementById("registerTab");
+
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+
+        const message = document.getElementById("message");
+
+        function showMessage(text, success = false) {
+            message.textContent = text;
+            message.style.color = success ? "#4ade80" : "#fb7185";
+        }
+
+        function switchTab(mode) {
+            const isLogin = mode === "login";
+
+            loginForm.classList.toggle("hidden", !isLogin);
+            registerForm.classList.toggle("hidden", isLogin);
+
+            loginTab.classList.toggle("active", isLogin);
+            registerTab.classList.toggle("active", !isLogin);
+
+            showMessage("");
+        }
+if (sessionStorage.getItem("insightflowToken")) {
+    window.location.href = "index.html";
+}
+        loginTab.addEventListener("click", () => {
+            switchTab("login");
+        });
+
+        registerTab.addEventListener("click", () => {
+            switchTab("register");
+        });
+
+        async function submitAuth(endpoint, data, button) {
+            button.disabled = true;
+            button.textContent = "Please wait...";
+
+            try {
+                const response = await fetch(`${API_URL}/${endpoint}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Something went wrong.");
+                }
+
+                sessionStorage.setItem("insightflowToken", result.token);
+                sessionStorage.setItem(
+                    "insightflowUser",
+                    JSON.stringify(result.user)
+                );
+
+                showMessage(result.message, true);
+
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 800);
+
+            } catch (error) {
+                showMessage(error.message);
+            } finally {
+                button.disabled = false;
+                button.textContent =
+                    endpoint === "login"
+                        ? "Login to InsightFlow"
+                        : "Create Account";
+            }
+        }
+
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const data = {
+                email: document.getElementById("loginEmail").value.trim(),
+                password: document.getElementById("loginPassword").value
+            };
+
+            await submitAuth(
+                "login",
+                data,
+                loginForm.querySelector("button")
+            );
+        });
+
+        registerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const data = {
+                name: document.getElementById("registerName").value.trim(),
+                email: document.getElementById("registerEmail").value.trim(),
+                password: document.getElementById("registerPassword").value
+            };
+
+            await submitAuth(
+                "register",
+                data,
+                registerForm.querySelector("button")
+            );
+        });
+    </script>
+
+</body>
+</html>

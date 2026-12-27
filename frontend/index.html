@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsightFlow | Analytics Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">I</div>
+            <span>Insight<span class="highlight">Flow</span></span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="Overview">◈ <span>Overview</span></a>
+            <a href="#" class="nav-link" data-page="Analytics">▥ <span>Analytics</span></a>
+            <a href="#salesManagement" class="nav-link" data-page="Sales">◇ <span>Sales</span></a>
+            <a href="#productManagement" class="nav-link" data-page="Products">◇ <span>Products</span></a>
+           <a href="#" class="nav-link" data-page="Reports">▧ <span>Reports</span></a>
+             <a href="#customerManagement" class="nav-link">
+    <span>👥</span>
+    <span>Customers</span>
+</a>
+        </nav>
+        
+
+        <p class="menu-label">PREFERENCES</p>
+        <nav class="navigation">
+            <a href="#" class="nav-link" data-page="Settings">⚙ <span>Settings</span></a>
+            <a href="#" class="nav-link" data-page="Help Center">? <span>Help Center</span></a>
+            <button id="logoutBtn" class="nav-link logout-btn">
+    ↪ <span>Logout</span>
+</button>
+<button id="generateDemoDataBtn" class="demo-data-btn">
+    <span class="demo-icon">✦</span>
+    <span>Generate Sample Data</span>
+    <span class="demo-arrow">→</span>
+</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <h3>Upgrade your plan</h3>
+                <p>Unlock more insights and powerful analytics.</p>
+                <button id="upgradeBtn">Explore Plans ↗</button>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <div>
+                    <strong>siddhi C</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">WELCOME BACK, siddhi
+           👋</p>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <p class="subtitle">Here's what's happening with your business today.</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input id="globalSearch" type="text" placeholder="Search transactions...">
+                </div>
+                <button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button>
+                <button class="icon-btn" id="notificationBtn" title="Notifications">♧</button>
+                <div class="avatar top-avatar">JD</div>
+            </div>
+        </header>
+
+        <section class="toolbar">
+            <div class="live-status">
+                <span class="status-dot"></span>
+                Demo data
+            </div>
+
+            <div class="filters">
+                <select id="dateFilter">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                </select>
+                <button class="primary-btn" id="exportBtn">↓ Export CSV</button>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="stat-card pink-card">
+                <div class="stat-heading">
+                    <span>Total Revenue</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <h2 id="revenueValue">$48,294</h2>
+                <p><span class="growth">↑ 12.8%</span> <span class="muted">vs last month</span></p>
+            </article>
+
+            <article class="stat-card purple-card">
+                <div class="stat-heading">
+                    <span>Total Customers</span>
+                    <span class="stat-icon">♙</span>
+                </div>
+                <h2 id="customerValue">2,840</h2>
+                <p><span class="growth">↑ 8.2%</span> <span class="muted">vs last month</span></p>
+            </article>
+
+            <article class="stat-card cyan-card">
+                <div class="stat-heading">
+                    <span>Total Orders</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <h2 id="orderValue">1,549</h2>
+                <p><span class="growth">↑ 15.4%</span> <span class="muted">vs last month</span></p>
+            </article>
+
+            <article class="stat-card orange-card">
+                <div class="stat-heading">
+                    <span>GROSS PROFIT</span>
+                    <span class="stat-icon">◈</span>
+                </div>
+                <h2 id="profitValue">$18,620</h2>
+                <p><span class="growth">↑ 6.7%</span> <span class="muted">vs last month</span></p>
+            </article>
+
+        </section>
+
+        <section class="charts-grid">
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Revenue Analytics</h3>
+                        <p>Track your revenue performance over time</p>
+                    </div>
+                    <select id="chartType">
+                        <option value="line">Line Chart</option>
+                        <option value="bar">Bar Chart</option>
+                    </select>
+                </div>
+
+                <div class="chart-summary">
+                    <strong>$48,294.00</strong>
+                    <span class="growth">↑ 12.8%</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Sales Distribution</h3>
+                        <p>Revenue by category</p>
+                    </div>
+                </div>
+
+                <div class="donut-container">
+                    <canvas id="categoryChart"></canvas>
+                    <div class="donut-center">
+                        <strong>100%</strong>
+                        <small>Total Sales</small>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div><i class="pink-dot"></i> Electronics <b>42%</b></div>
+                    <div><i class="purple-dot"></i> Fashion <b>28%</b></div>
+                    <div><i class="cyan-dot"></i> Lifestyle <b>18%</b></div>
+                    <div><i class="orange-dot"></i> Others <b>12%</b></div>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="lower-grid">
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Customer Growth</h3>
+                        <p>Monthly customer acquisition</p>
+                    </div>
+                </div>
+                <div class="chart-container small-chart">
+                    <canvas id="customerChart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Performance Overview</h3>
+                        <p>Your business at a glance</p>
+                    </div>
+                </div>
+
+                <div class="performance-item">
+                    <div><span>Sales Target</span><b>78%</b></div>
+                    <div class="progress"><span class="fill pink-fill" style="width:78%"></span></div>
+                </div>
+
+                <div class="performance-item">
+                    <div><span>Customer Satisfaction</span><b>92%</b></div>
+                    <div class="progress"><span class="fill purple-fill" style="width:92%"></span></div>
+                </div>
+
+                <div class="performance-item">
+                    <div><span>Profit Margin</span><b>65%</b></div>
+                    <div class="progress"><span class="fill cyan-fill" style="width:65%"></span></div>
+                </div>
+
+                <div class="performance-item">
+                    <div><span>Order Completion</span><b>86%</b></div>
+                    <div class="progress"><span class="fill orange-fill" style="width:86%"></span></div>
+                </div>
+            </article>
+
+        </section>
+        
+<!-- CUSTOMER ANALYTICS -->
+<section class="dashboard-section">
+    <section class="dashboard-section">
+        <section class="dashboard-section" id="customerManagement">
+    <div class="section-header">
+        <div>
+            <h2>Customer Management</h2>
+            <p>Add and manage your business customers</p>
+        </div>
+    </div>
+
+    <div class="customer-form-card">
+        <h3 id="customerFormTitle">Add New Customer</h3>
+
+        <form id="customerForm">
+            <input type="hidden" id="customerId">
+
+            <div class="customer-form-grid">
+                <div>
+                    <label for="newCustomerName">Customer Name</label>
+                    <input
+                        type="text"
+                        id="newCustomerName"
+                        placeholder="Enter customer name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="newCustomerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="newCustomerEmail"
+                        placeholder="Enter email address"
+                    >
+                </div>
+            </div>
+
+            <div class="customer-form-actions">
+                <button type="submit" class="customer-save-btn" id="customerSubmitBtn">
+                    + Add Customer
+                </button>
+
+                <button type="button" id="cancelCustomerEdit" class="customer-cancel-btn" hidden>
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="customer-management-table">
+        <div class="customer-management-header">
+            <h3>All Customers</h3>
+            <input
+                type="text"
+                id="managementCustomerSearch"
+                placeholder="Search customers..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Total Purchases</th>
+                        <th>Total Spent</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customerManagementTable">
+                    <tr>
+                        <td colspan="5">Loading customers...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section" id="productManagement">
+    <div class="section-header">
+        <div>
+            <h2>Product Management</h2>
+            <p>Add and manage your business products</p>
+        </div>
+    </div>
+
+    <div class="customer-form-card">
+        <h3 id="productFormTitle">Add New Product</h3>
+
+        <form id="productForm">
+            <input type="hidden" id="productId">
+
+            <div class="customer-form-grid">
+                <div>
+                    <label for="newProductName">Product Name</label>
+                    <input
+                        type="text"
+                        id="newProductName"
+                        placeholder="Enter product name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="newProductPrice">Selling Price (₹)</label>
+                    <input
+                        type="number"
+                        id="newProductPrice"
+                        placeholder="Enter selling price"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="newProductCost">Cost Price (₹)</label>
+                    <input
+                        type="number"
+                        id="newProductCost"
+                        placeholder="Enter cost price"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="customer-form-actions">
+                <button type="submit" class="customer-save-btn" id="productSubmitBtn">
+                    + Add Product
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelProductEdit"
+                    class="customer-cancel-btn"
+                    hidden
+                >
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="customer-management-table">
+        <div class="customer-management-header">
+            <h3>All Products</h3>
+
+            <input
+                type="text"
+                id="managementProductSearch"
+                placeholder="Search products..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Selling Price</th>
+                        <th>Cost Price</th>
+                        <th>Profit per Unit</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productManagementTable">
+                    <tr>
+                        <td colspan="5">Loading products...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section" id="salesManagement">
+    <div class="section-header">
+        <div>
+            <h2>Sales Management</h2>
+            <p>Record sales and manage business transactions</p>
+        </div>
+    </div>
+
+    <div class="customer-form-card">
+        <h3>Record a New Sale</h3>
+
+        <form id="salesForm">
+            <div class="customer-form-grid">
+                <div>
+                    <label for="saleCustomer">Select Customer</label>
+                    <select id="saleCustomer" required>
+                        <option value="">Loading customers...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="saleProduct">Select Product</label>
+                    <select id="saleProduct">
+                        <option value="">Loading products...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="saleQuantity">Quantity</label>
+                    <input
+                        type="number"
+                        id="saleQuantity"
+                        min="1"
+                        step="1"
+                        value="1"
+                    >
+                </div>
+            </div>
+
+            <div class="customer-form-actions">
+                <button type="button" id="addSaleItem" class="customer-save-btn">
+                    + Add Product
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saleItemsTable">
+                        <tr>
+                            <td colspan="5">No products added yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 id="saleTotal">Total: ₹0.00</h3>
+
+            <div class="customer-form-actions">
+                <button type="submit" class="customer-save-btn" id="saveSaleBtn">
+                    Record Sale
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="customer-management-table">
+        <div class="customer-management-header">
+            <h3>Sales History</h3>
+            <input
+                type="text"
+                id="salesSearch"
+                placeholder="Search by customer..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Gross Profit</th>
+                    </tr>
+                </thead>
+                <tbody id="salesHistoryTable">
+                    <tr>
+                        <td colspan="6">Loading sales...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+    <!-- CUSTOMER ANALYTICS HEADER -->
+    <div class="section-header">
+        
+    </div>
+
+    <!-- PASTE THE FOUR KPI CARDS HERE -->
+     <!-- CUSTOMER KPI CARDS -->
+<div class="stats-grid customer-stats">
+
+    <div class="stat-card">
+        <h3>Total Customers</h3>
+        <p id="customerTotal">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Customer Spending</h3>
+        <p id="customerSpending">₹0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Average Customer Spending</h3>
+        <p id="averageSpending">₹0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Average Purchases</h3>
+        <p id="averagePurchases">0</p>
+    </div>
+
+</div>
+
+    <!-- CUSTOMER SEARCH AND SORT -->
+    <div class="customer-controls">
+        
+    </div>
+
+    <!-- CUSTOMER TABLE -->
+    <div class="table-container">
+        
+    </div>
+
+</section>
+    <div class="section-header">
+        <div>
+            <h2>Customer Analytics</h2>
+            <p>Customer spending and purchase history</p>
+        </div>
+    </div>
+<!-- CUSTOMER SEARCH AND SORT -->
+<div class="customer-controls">
+    <input
+        type="text"
+        id="customerSearch"
+        placeholder="Search customers by name or email..."
+    >
+
+    <select id="customerSort">
+        <option value="spending">Highest Spending</option>
+        <option value="purchases">Most Purchases</option>
+        <option value="latest">Latest Purchase</option>
+        <option value="name">Customer Name (A-Z)</option>
+    </select>
+</div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Total Purchases</th>
+                    <th>Total Spent</th>
+                    <th>Last Purchase</th>
+                </tr>
+            </thead>
+            <tbody id="customerAnalyticsTable">
+                <tr>
+                    <td colspan="6">Loading customer analytics...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+        <section class="panel transactions-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Monitor your latest business transactions</p>
+                </div>
+                <button class="secondary-btn" id="viewAllBtn">View All ↗</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionTable">
+                        <tr>
+                            <td>Alex Morgan</td>
+                            <td>Premium Headphones</td>
+                            <td>Dec 18, 2026</td>
+                            <td>$249.00</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sarah Johnson</td>
+                            <td>Smart Watch</td>
+                            <td>Dec 17, 2026</td>
+                            <td>$399.00</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>Michael Brown</td>
+                            <td>Wireless Speaker</td>
+                            <td>Dec 16, 2026</td>
+                            <td>$179.00</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Emma Wilson</td>
+                            <td>Fitness Tracker</td>
+                            <td>Dec 15, 2026</td>
+                            <td>$129.00</td>
+                            <td><span class="status cancelled">Cancelled</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>© 2026 InsightFlow. All rights reserved.</span>
+            <span>Designed for smarter decisions ✦</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/dashboard.js"></script>
+<script src="js/product-management.js"></script>
+<script src="js/sales-management.js"></script>
+</body>
+</html>
